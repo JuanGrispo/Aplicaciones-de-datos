@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Csv App Page{% endblock %}
+
+{% block header %}Welcome to the Csv App{% endblock %}
+
+{% block nav %}
+<a href="{% url 'index' %}">back to index</a>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+{% block content %}
+<!-- formulario con un boton para importar un csv -->
+<form method="post" enctype="multipart/form-data" action="{% url 'import_csv' %}">
+    {% csrf_token %}
+
+    <input type="file" name="csv_file" accept=".csv">
+    <button type="submit">Load CSV</button>
+</form>
+
+<!-- panel de opciones (solo funciona si options=True) -->
+<div class="csv_app_options_div">
+    {% if options %}
+        <h3>Options panel</h3>
+        {% include 'optionsForm.html' %}
+    {% else %}
+        <p>Load a csv file to see the options :)</p>
+    {% endif %}
+</div>
+
+<!-- panel de opciones para cálculo estadístico -->
+<div class="csv_app_statistics_div">
+    {% if options %}
+        <h3>Statistics panel</h3>
+        {% include 'statisticsForm.html' %}
+    {% else %}
+        <p>Load a csv file to see the statistics :)</p>
+    {% endif %}
+</div>
+
+<!-- panel para opciones de cálculo de matrices -->
+<div class="csv_app_matrix_div">
+    {% if options %}
+        <h3>Matrix panel</h3>
+        {% include 'matrixForm.html' %}
+    {% else %}
+        <p>Load a csv file to see the matrix options :)</p>
+    {% endif %}
+</div>
+
+
+<!-- contenedor del grafico -->
+<div class="csv_app_graph_div">
+    {% if graph %}
+        <h3>Generated graph</h3>
+        <img src="data:image/png;base64,{{ graph }}" alt="Graph">
+        
+        {% else %}
+        <p>No graph generated yet :)</p>
+    {% endif %}
+
+    {% if stats %}
+        <p>{{ stats }}</p>
+    {% endif %}
+</div>
+
+
+<!-- aquí se muestra la tabla con los datos importados -->
+<div class="csv_app_table_div">
+    <h3>Loaded data</h3>
+    <div class="csv_app_data_div">
+        {% if table_data %}
+        {{table_data|safe}}
+        {% else %}
+        <p>No data loaded yet :)</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!-- todos los templates van a tener la misma base -->
+{% extends 'base.html' %}
+
+<!-- titulo -->
+{% block title %}
+Index
+{% endblock %}
+
+<!-- header -->
+{% block header_bar %}
+Index header
+{% endblock %}
+
+<!-- barra de navegación (RECORDAR USAR EL "NAME" DE LAS VISTAS) -->
+{% block navigation_bar %}
+<a href="{% url 'dataindex' %}" target="_blank">data</a>
+<a href="{% url 'graphindex' %}" target="_blank">graph</a>
+<a href="{% url 'matrixindex' %}" target="_blank">matrix</a>
+<a href="{% url 'solveindex' %}" target="_blank">solve</a>
+{% endblock %}
+
+<!-- contenedor de la pagina -->
+{% block container_bar %}
+Contenido de la página
+{% endblock %}
+
+
+<!-- pie de pagina -->
+{% block footer_bar %}
+Derechos reservados por Juan Grispo
+{% endblock %}

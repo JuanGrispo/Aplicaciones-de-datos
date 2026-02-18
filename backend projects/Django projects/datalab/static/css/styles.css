@@ -1,0 +1,25 @@
+header{
+    background-color: #4CAF50;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+nav{
+    margin: 0;
+    padding: 10px;
+    background-color: #f2f2f2;
+}
+
+nav a{
+    margin: 10px;
+    text-decoration: none;
+    background-color: chartreuse;
+    color: #333;
+}
+
+#container{
+    padding: 20px;
+    background-color: aqua;
+}
+

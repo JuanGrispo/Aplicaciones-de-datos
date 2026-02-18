@@ -1,0 +1,52 @@
+<!-- todos los templates van a tener la misma base -->
+{% extends 'base.html' %}
+
+<!-- titulo -->
+{% block title %}
+Data Analysis App index
+{% endblock %}
+
+<!-- header -->
+{% block header_bar %}
+Data App header
+{% endblock %}
+
+<!-- barra de navegación -->
+{% block navigation_bar %}
+<!-- Links para buscar archivos por ventana : al hacer click, se abre una ventana
+de búsqueda -->
+<a href="#" onclick="document.getElementById('archivo').click(); return false;">Import txt/csv</a>
+<a>Import BBDD</a>
+
+<!-- envío automático del archivo en el formulario (no es visible por "display:none") -->
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" id="archivo" name="archivo" style="display:none" accept=".txt,.csv" onchange="this.form.submit()">
+</form>
+
+
+
+
+{% endblock %}
+
+<!-- contenedor de la pagina -->
+{% block container_bar %}
+Contenido de la página data App
+
+<!-- formulario para conseguir la info necesaria de los datos -->
+{% include 'formOptions.html' %}
+
+<!-- Si hay tabla, mostrarla (se muestra con class="table-responsive") -->
+{% if tabla %}
+    <h3>Datos cargados:</h3>
+    <div class="table-responsive">
+        {{ tabla|safe }}
+    </div>
+{% endif %}
+{% endblock %}
+
+
+<!-- pie de pagina -->
+{% block footer_bar %}
+Derechos reservados por Juan Grispo
+{% endblock %}

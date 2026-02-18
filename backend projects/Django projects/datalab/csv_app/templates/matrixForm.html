@@ -1,0 +1,21 @@
+<form method="POST" action="{% url 'set_matrix_options' %}">
+    {% csrf_token %}
+    <h3>Columns for graph</h3>
+    <label for="col1">Column X:</label>
+    <input id="col1" name="c1" type="text">
+
+    <label for="col2">Column Y:</label>
+    <input id="col2" name="c2" type="text">
+
+    <!-- radiobutton para ajuste por cuadrados mínimos de los datos -->
+    <h3>Type of matrix graph</h3>
+    <input type="radio" id="matrixid" name="matrix_graph" value="corr">
+    <label for="matrixid">Correlation</label><br>
+    <input type="radio" id="matrixid" name="matrix_graph" value="heat">
+    <label for="matrixid">Heatmap</label><br>
+
+
+    <button type="submit">Apply</button>
+
+
+</form>

@@ -1,0 +1,58 @@
+@font-face {
+    font-family: 'akira';
+    src: url('../fonts/akira.otf') format('otf');
+}
+
+
+body{
+    font-family: 'akira';
+    background-color: aqua;
+    display: block;
+}
+
+/* header */
+header{
+    font-size: 30px;
+    font-weight: bold;
+    background-color: brown;
+    padding: 5px;
+    margin: 1px auto;
+    justify-content: center;    
+}
+
+
+/* panel de navegación */
+nav{
+    background-color: crimson;
+    padding: 5px;
+    margin: 1px auto;
+}
+nav a{
+    display: flex;
+    flex-direction: column;
+    /* sin subrayado */
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+
+}
+nav a:hover{
+    background-color: blueviolet;
+}
+
+
+/* contenedor de la pagina */
+#container{
+    background-color: white;
+    font-size: 12px;
+}
+
+
+/* pie de pagina */
+footer{
+    background-color: cadetblue;
+    font-size: 12px;
+    font-style: italic;
+    padding: 5px;
+    margin: 1px auto;
+}

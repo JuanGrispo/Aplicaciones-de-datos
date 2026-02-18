@@ -1,0 +1,74 @@
+<!-- todos los templates van a tener la misma base -->
+{% extends 'base.html' %}
+
+<!-- titulo -->
+{% block title %}
+Graph App index
+{% endblock %}
+
+<!-- header -->
+{% block header_bar %}
+Graph App header
+{% endblock %}
+
+<!-- barra de navegación -->
+{% block navigation_bar %}
+<a>Graph App Navigator</a>
+{% endblock %}
+
+
+
+
+<!-- contenedor de la pagina -->
+{% block container_bar %}
+
+<h2>Graficador</h2>
+
+<!-- Formulario con la información necesaria para graficar funciones -->
+<form method="post">
+    {% csrf_token %}
+    <!-- este es un campo de texto para ingresar la función a graficar -->
+    <input type="text" name="funcion" placeholder="Ej: sin(x)" required>
+    <!-- estos son campos de texto para definir límites en x -->
+    <input type="number" name="xi" placeholder="-10" required>
+    <input type="number" name="xf" placeholder="10" required>
+    <!-- estas checkbox son para elegir entre varias opciones adicionales -->
+    <div>
+
+    <input type="radio" id="add_f" name="add_functions" value="integrate">
+    <label for="add_f">Integrate</label><br>
+    
+    <input type="radio" id="add_f" name="add_functions" value="diff">
+    <label for="add_f">Derivate</label><br>
+    
+    <input type="radio" id="add_f" name="add_functions" value="Sfourier">
+    <label for="add_f">Fourier series</label><br>
+    
+    <input type="radio" id="add_f" name="add_functions" value="none">
+    <label for="add_f">None</label><br>
+    </div>
+    <!-- enviar información -->
+    <button type="submit">Graficar</button>
+</form>
+
+<!-- gráfico en forma de imagen png (usamos la variable "grafico" de la vista) -->
+<img src="data:image/png;base64,{{ grafico }}">
+<!-- gráfico alternativo en forma de imagen png -->
+<img src="data:image/png;base64,{{ grafico2 }}">
+
+{% endblock %}
+
+
+
+
+
+<!-- pie de pagina -->
+{% block footer_bar %}
+Derechos reservados por Juan Grispo
+{% endblock %}
+
+
+
+
+
+

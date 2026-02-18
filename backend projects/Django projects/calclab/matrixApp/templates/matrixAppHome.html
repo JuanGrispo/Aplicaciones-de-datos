@@ -1,0 +1,86 @@
+<!-- todos los templates van a tener la misma base -->
+{% extends 'base.html' %}
+
+<!-- titulo -->
+{% block title %}
+Matrix App index
+{% endblock %}
+
+<!-- header -->
+{% block header_bar %}
+Matrix App header
+{% endblock %}
+
+<!-- barra de navegación -->
+{% block navigation_bar %}
+<a>Matrix App Navigator</a>
+{% endblock %}
+
+<!-- contenedor de la pagina -->
+{% block container_bar %}
+<h2>Matrix operator</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <!-- valores de A -->
+    <div>
+    <label for="A">A:</label>
+    <textarea id="A" name="A" rows="10" cols="10">{{A_val}}</textarea>
+    </div>
+
+    <!-- valores de B -->
+    <div>
+    <label for="B">B:</label>
+    <textarea id="B" name="B" rows="10" cols="10">{{B_val}}</textarea>
+    </div>
+
+    <!-- opciones para ambas matrices -->
+    <div>
+        <p>Operations with A and B</p>
+        <input type="radio" id="OpAB_AXB" name="OpAB" value="AxB">
+        <label for="OpAB_AXB">AXB</label><br>
+        <input type="radio" id="OpAB_BXA" name="OpAB" value="BxA">
+        <label for="OpAB_BXA">BXA</label><br>
+    </div>
+    <div>
+        <p>Operations with A</p>
+        <label for="exp_A">pot (A):</label>
+        <input type="number" id="exp_A" name="expA"><br>
+
+        <input type="radio" id="OpA_t" name="OpA" value="At">
+        <label for="OpA_t">transpose A</label><br>
+        <input type="radio" id="OpA_pot" name="OpA" value="Apot">
+        <label for="OpA_pot">pot (A)</label><br>
+        <input type="radio" id="OpA_det" name="OpA" value="Adet">
+        <label for="OpA_det">det (A)</label><br>
+        <input type="radio" id="OpA_inv" name="OpA" value="Ainv">
+        <label for="OpA_inv">inv (A)</label><br>
+    </div>
+    <div>
+        <p>Especial operations with A</p>
+        <input type="radio" id="OpEspA_eig" name="OpEspA" value="Aeig">
+        <label for="OpEspA_eig">eigenvalues and eigenvectors (A)</label><br>
+    </div>
+    <!-- botón para elegir estas dimensiones para ambas matrices -->
+    <button type="submit">Calculate</button>
+
+
+</form>
+
+<!-- label que printea el resultado -->
+<h3>Result:</h3>
+<h3>Operation A and B</h3>
+<!-- esta etiqueta respeta los strings multilinea -->
+<pre>{{RAB}}</pre>
+<h3>Operation A:</h3>
+<pre>{{RA}}</pre>
+<h3>Operation esp A:</h3>
+<pre>{{RespA}}</pre>
+
+{% endblock %}
+
+
+<!-- pie de pagina -->
+{% block footer_bar %}
+Derechos reservados por Juan Grispo
+{% endblock %}

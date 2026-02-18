@@ -1,0 +1,23 @@
+<form method="POST" action="{% url 'set_statistics_options' %}">
+    {% csrf_token %}
+    <h3>Column for graph</h3>
+    <label for="colstats">Column:</label>
+    <input id="colstats" name="cstats" type="text">
+
+
+    <!-- radiobutton para ajuste por cuadrados mínimos de los datos -->
+    <h3>Statistics for column</h3>
+    <input type="checkbox" id="statsid" name="stats_option" value="1">
+    <label for="statsid">Statistical analysis</label><br>
+
+    <h3>Statistical graph</h3>
+    <input type="radio" id="statsidg" name="stats_graph" value="hist">
+    <label for="statsidg">Histogram</label><br>
+    <input type="radio" id="statsidg" name="stats_graph" value="box">
+    <label for="statsidg">Boxplot</label><br>
+    
+
+    <button type="submit">Apply</button>
+
+
+</form>
