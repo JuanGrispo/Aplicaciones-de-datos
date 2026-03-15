@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Signal App Page{% endblock %}
+
+{% block header %}Welcome to the Signal App{% endblock %}
+
+{% block nav %}
+<a href="{% url 'index' %}">back to index</a>
+
+{% endblock %}
+
+{% block content %}
+
+<!-- div para importar señal -->
+<div class="signal_app_import_div">
+    <form method="post" enctype="multipart/form-data" action="{% url 'import_signal' %}">
+    {% csrf_token %}
+
+    <input type="file" name="signal_file" accept=".mp3,.wav">
+    <button type="submit">Upload Signal</button>
+    </form>
+
+    <p>Loaded file: {{signal_path}}</p>
+</div>
+
+<!-- div para configurar el tipo de gráfico realizado a partir del audio -->
+<div class="signal_app_typegraph_div">
+    {% if options %}
+        <h3>Graph panel</h3>
+        {% include 'graphForm.html' %}
+    {% else %}
+        <p>Load a signal to see the graph options :)</p>
+    {% endif %}
+</div>
+
+<!-- div para aplicar filtros en el audio -->
+<div class="signal_app_filter_div">
+    {% if options %}
+        <h3>Filter panel</h3>
+        {% include 'filterForm.html' %}
+    {% else %}
+        <p>Load a signal to see the filter options :)</p>
+    {% endif %}
+</div>
+
+<!-- div para descargar el audio -->
+<div class="signal_app_download_div">
+    {% if options  %}
+    <a href="{% url 'download_signal' %}" class="btn btn-success">
+    Download Signal
+    </a>
+    {% endif %}
+</div>
+
+<!-- div para graficar la amplitud del audio en función del tiempo -->
+<div class="signal_app_graph_div">
+    {% if signal_graph1  %}
+        <h3>Signal preview</h3>
+        <img src="data:image/png;base64,{{ signal_graph1 }}" alt="Processed Signal" class="img-fluid">
+    {% else %}
+        <p>Load a signal to see the preview :)</p>
+    {% endif %}
+</div>
+
+<!-- div para realizar gráficos relacionados al audio -->
+<div class="signal_app_graph_div">
+    {% if signal_graph2  %}
+        <h3>Signal graph</h3>
+        <img src="data:image/png;base64,{{ signal_graph2 }}" alt="Graph" class="img-fluid">
+    {% else %}
+        <p>Load a signal to see the graph :)</p>
+    {% endif %}
+</div>
+
+
+
+{% endblock %}

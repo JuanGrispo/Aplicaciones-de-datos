@@ -1,0 +1,35 @@
+<form method="POST" action="{% url 'set_visual_options' %}">
+    {% csrf_token %}
+    <h3>Visual options</h3>
+    <!-- brillo -->
+    <label for="bright">% bright: </label>
+    <input id="bright" name="bright" type="text">
+
+    <!-- contraste -->
+    <label for="contrast">% contrast: </label>
+    <input id="contrast" name="contrast" type="text">
+
+    <!-- saturacion -->
+    <label for="saturation">% saturation: </label>
+    <input id="saturation" name="saturation" type="text">
+
+    <!-- desenfoque -->
+    <label for="blur">% blur: </label>
+    <input id="blur" name="blur" type="text">
+
+    <!-- sharpening -->
+    <label for="sharpening">% sharpening: </label>
+    <input id="sharpening" name="sharpening" type="text">
+
+    <h3>Colors</h3>
+    <input type="radio" id="color" name="colorOption" value="baw">
+    <label for="color">Black and white</label><br>
+    <input type="radio" id="color" name="colorOption" value="sepia">
+    <label for="color">Sepia</label><br>
+    <input type="radio" id="color" name="colorOption" value="neg">
+    <label for="color">Negative</label><br>
+
+
+
+    <button type="submit">Apply</button>
+</form>

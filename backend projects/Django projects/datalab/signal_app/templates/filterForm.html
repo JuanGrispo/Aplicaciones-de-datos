@@ -1,0 +1,23 @@
+<form method="POST" action="{% url 'set_filter_options' %}">
+    {% csrf_token %}
+    <h3>Filter options</h3>
+    <!-- tipos de filtro: pasabajos, pasaaltos, de ruido y por medio de ecualizador -->
+    <input type="radio" id="filter" name="filterOption" value="lp">
+    <label for="filter">Low-Pass</label><br>
+    <input type="radio" id="filter" name="filterOption" value="hp">
+    <label for="filter">High-Pass</label><br>
+    <input type="radio" id="filter" name="filterOption" value="bf">
+    <label for="filter">Between freq</label><br>
+    
+    <label for="cutoff">cutoff frequency</label>
+    <input type="text" id="cutoff" name="cutoff" value="200"><br>
+
+    <label for="freqinf">Freq inf</label><br>
+    <input type="text" id="freqinf" name="freqinf" value="200"><br>
+    <label for="freqsup">Freq sup</label><br>
+    <input type="text" id="freqsup" name="freqsup" value="400"><br>
+
+
+
+    <button type="submit">Apply</button>
+</form>

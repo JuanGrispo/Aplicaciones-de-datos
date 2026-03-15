@@ -1,0 +1,16 @@
+<form method="POST" action="{% url 'set_cleaning_options' %}">
+    {% csrf_token %}
+    <h3>Data cleaning options</h3>
+    <input type="checkbox" id="dropna" name="dropna" value="1">
+    <label for="dropna">Drop/Fill NA values</label>
+    <label for="NAvalue">NA value: </label>
+    <input id="Navalue" name="NAvalue" type="text">
+
+    <input type="checkbox" id="dropduplicates" name="dropduplicates" value="1">
+    <label for="dropduplicates">Drop duplicates</label>
+
+
+
+
+    <button type="submit">Apply</button>
+</form>

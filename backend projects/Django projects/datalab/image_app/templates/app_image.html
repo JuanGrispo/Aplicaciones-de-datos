@@ -9,4 +9,57 @@
 
 {% endblock %}
 
-{% block content %}{% endblock %}
+{% block content %}
+
+<!-- div para importar imagen -->
+<div class="image_app_import_div">
+    <form method="post" enctype="multipart/form-data" action="{% url 'import_image' %}">
+    {% csrf_token %}
+
+    <input type="file" name="image_file" accept=".jpg,.jpeg,.png">
+    <button type="submit">Upload Image</button>
+    </form>
+</div>
+
+<!-- div para configurar los aspectos visuales de la imagen -->
+<div class="image_app_visual_div">
+    {% if options %}
+        <h3>Visual panel</h3>
+        {% include 'visualForm.html' %}
+    {% else %}
+        <p>Load an image to see the visual options :)</p>
+    {% endif %}
+</div>
+
+<!-- div para configurar la dimensión y rotación de imagen -->
+<div class="image_app_dim_div">
+    {% if options %}
+        <h3>Dimension panel</h3>
+        {% include 'dimForm.html' %}
+    {% else %}
+        <p>Load an image to see the dim options :)</p>
+    {% endif %}
+</div>
+
+<!-- div para descargar imagen -->
+<div class="image_app_download_div">
+    {% if image_data  %}
+    <a href="{% url 'download_image' %}" class="btn btn-success">
+    Download Image
+    </a>
+    {% endif %}
+</div>
+
+<!-- div para graficar la imagen -->
+<div class="image_app_graph_div">
+    {% if image_data  %}
+        <h3>Image preview</h3>
+        <img src="{{ image_data }}" alt="Processed Image" class="img-fluid">
+    {% else %}
+        <p>Load an image to see the preview :)</p>
+    {% endif %}
+</div>
+
+
+
+{% endblock %}
