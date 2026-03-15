@@ -1,0 +1,15 @@
+<form method="POST" action="{% url 'set_dim_options' %}">
+    {% csrf_token %}
+    <h3>Dimension options</h3>
+    <!-- ancho y alto en px -->
+    <label for="width">width (px): </label>
+    <input id="width" name="width" type="text">
+    <label for="height">height (px): </label>
+    <input id="height" name="height" type="text">
+
+    <!-- rotación en grados -->
+    <label for="rotate">rotate (degrees): </label>
+    <input id="rotate" name="rotate" type="text">
+
+    <button type="submit">Apply</button>
+</form>

@@ -22,5 +22,5 @@ urlpatterns = [
     path('',views.index, name='index'),
     path('csv_application/',include('csv_app.urls')),
     path('image_application/',include('image_app.urls')),
-    path('graphics_application/',include('graphics_app.urls')),
+    path('signal_application/',include('signal_app.urls')),
 ]

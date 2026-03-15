@@ -1,5 +1,5 @@
 from django.shortcuts import render
-import csv
+from django.http import HttpResponse
 import io
 import pandas as pd
 import numpy as np
@@ -132,7 +132,6 @@ def set_statistics_options(request):
 
 
 #Vista para mostrar el gráfico matricial de dos columnas
-#Vista para mostrar el resultado de las opciones seleccionadas
 def set_matrix_options(request):
     #Aca almacenamos la tabla en formato html
     table_data=None
@@ -164,3 +163,56 @@ def set_matrix_options(request):
 
     return render(request, "app_csv.html",{"table_data":table_data,"graph":graph_data,"options":options})
 
+
+
+
+#Vista para limpiar los datos del csv
+def set_cleaning_options(request):
+    #Aca almacenamos la tabla en formato html
+    table_data=None
+    #Aca almacenamos el grafico en formato html
+    graph_data=None
+    #Este booleano define si se muestra el grafico y las opciones para los datos
+    options=True
+
+    if request.method == "POST":
+        #Definimos variables para chequear las opciones de limpieza seleccionadas
+        remove_duplicates=request.POST.get("dropduplicates")
+        drop_na=request.POST.get("dropna")
+        na_value=request.POST.get("NAvalue")
+
+        #Cargamos la sesion de antes
+        df_json = request.session.get("df")
+
+        if df_json:
+            df = pd.read_json(df_json)
+
+            table_data = df.to_html(classes="table table-striped table-bordered",index=False)
+
+            #Utilizamos la función cleanData para limpiar los datos del DataFrame según las opciones seleccionadas
+            df_cleaned = utils.cleanData(df, remove_duplicates, drop_na, na_value)
+            #Actualizamos la sesión con el DataFrame limpio
+            request.session["df"] = df_cleaned.to_json()
+
+            #Actualizamos la tabla mostrada con el DataFrame limpio
+            table_data = df_cleaned.to_html(classes="table table-striped table-bordered",index=False)
+        
+    return render(request, "app_csv.html",{"table_data":table_data,"graph":graph_data,"options":options})
+#Vista para descargar el csv limpio
+def download_csv(request):
+    df_json = request.session.get("df")
+
+    if not df_json:
+        return HttpResponse("No hay datos para descargar.", status=400)
+
+    df = pd.read_json(df_json)
+
+    # Crear la respuesta HTTP como archivo CSV
+    response = HttpResponse(
+        content_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="cleaned_data.csv"'},
+    )
+
+    df.to_csv(response, index=False)
+
+    return response

@@ -56,6 +56,29 @@
 </div>
 
 
+<!-- panel para opciones de limpieza de datos -->
+<div class="csv_app_clean_div">
+    {% if options %}
+        <h3>Data cleaning panel</h3>
+        {% include 'cleaningForm.html' %}
+
+        
+    {% else %}
+        <p>Load a csv file to see the data cleaning options :)</p>
+    {% endif %}
+</div>
+
+<div class="csv_app_download_div">
+{% if table_data  %}
+    <a href="{% url 'download_csv' %}" class="btn btn-success">
+    Download CSV
+    </a>
+{% endif %}
+</div>
+
+
+
+
 <!-- contenedor del grafico -->
 <div class="csv_app_graph_div">
     {% if graph %}

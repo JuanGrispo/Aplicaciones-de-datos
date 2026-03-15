@@ -1,0 +1,13 @@
+<form method="POST" action="{% url 'set_graph_options' %}">
+    {% csrf_token %}
+    <h3>Graph options</h3>
+    <!-- tipos de gráficos: espectrogramas, espectros de frecuencias -->
+    <input type="radio" id="typegraph" name="graphOption" value="sg">
+    <label for="typegraph">Spectrogram</label><br>
+    <input type="radio" id="typegraph" name="graphOption" value="fs">
+    <label for="typegraph">Frequency spectrum</label><br>
+
+    
+
+    <button type="submit">Apply</button>
+</form>

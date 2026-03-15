@@ -181,3 +181,19 @@ def graphMatrix(df,col1,col2,matrix_type):
         return grafico
     except Exception as e:
         return None
+
+
+
+
+#Función para limpiar los datos del csv
+def cleanData(df,remove_duplicates,drop_na,na_value):
+    try:
+        if remove_duplicates=="1":
+            df=df.drop_duplicates()
+        if drop_na=="1":
+            df=df.dropna()
+        if na_value:
+            df=df.fillna(na_value)
+        return df
+    except Exception as e:
+        return df
