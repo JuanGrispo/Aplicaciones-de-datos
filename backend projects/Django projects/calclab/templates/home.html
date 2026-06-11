@@ -1,31 +1,32 @@
-<!-- todos los templates van a tener la misma base -->
 {% extends 'base.html' %}
+{% load static %}
 
-<!-- titulo -->
+{% block back_image %}
+<!-- la imagen debe ocupar toda la ventana -->
+<!-- <img src="{% static 'img/home.png' %}" class="bg-window"> -->
+{% endblock %}
+
 {% block title %}
-Index
+Login Session
 {% endblock %}
 
-<!-- header -->
-{% block header_bar %}
-Index header
-{% endblock %}
-
-<!-- barra de navegación (RECORDAR USAR EL "NAME" DE LAS VISTAS) -->
-{% block navigation_bar %}
-<a href="{% url 'dataindex' %}" target="_blank">data</a>
-<a href="{% url 'graphindex' %}" target="_blank">graph</a>
-<a href="{% url 'matrixindex' %}" target="_blank">matrix</a>
-<a href="{% url 'solveindex' %}" target="_blank">solve</a>
-{% endblock %}
-
-<!-- contenedor de la pagina -->
-{% block container_bar %}
-Contenido de la página
+{% block header %}
+<div class="container header">
+    <h1>Bienvenidos al sitio de inicio</h1>
+</div>
 {% endblock %}
 
 
-<!-- pie de pagina -->
-{% block footer_bar %}
-Derechos reservados por Juan Grispo
+{% block bar_nav %}
+
+{% endblock %}
+
+
+{% block content %}
+<div class="container content-overlay">
+</div>
+{% endblock %}
+
+{% block footer %}
+<p class="text-muted"> &copy; 2026 Calc Lab. All rights reserved. </p>
 {% endblock %}

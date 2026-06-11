@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block back_image %}
+<!-- la imagen debe ocupar toda la ventana -->
+<img src="{% static 'img/home.png' %}" class="bg-window">
+{% endblock %}
+
+{% block title %}
+User register
+{% endblock %}
+
+{% block header %}
+<div class="container header">
+    <h1>Bienvenidos al sitio de autenticacion :D</h1>
+</div>
+{% endblock %}
+
+
+{% block bar_nav %}
+<div class="container bar-nav">
+</div>
+{% endblock %}
+
+
+{% block content %}
+<!-- formulario de usuario -->
+<form method="post" action="" style="color:red">
+    {% csrf_token %}
+
+    {{form}}
+
+    <button type="submit" class="btn btn-success">Register</button>
+</form>
+
+<div class="container content-overlay">
+
+</div>
+{% endblock %}
+
+{% block footer %}
+<div class="container footer">
+    <p><italic>Derechos Juan Grispo</italic></p>
+</div>
+{% endblock %}

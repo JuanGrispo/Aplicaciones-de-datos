@@ -1,0 +1,115 @@
+:root{
+    --bg-main: #8992e35f;
+    --bg-secondary: #7adcc2;
+    --bg-terciary: #7ee572;
+    --text-primary: #080121ad;
+    --text-secondary: #000000;
+    --transition-smooth: all 0.3s ease;
+}
+
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el footer se quede abajo si hay poco contenido */
+}
+
+/* container */
+.container.min-vh-100{
+    flex:1;
+    background-color: var(--bg-secondary);
+    border-radius: 2%;
+}
+
+/* first div in body (login/register) */
+body > div:first-of-type{
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    margin: 10px auto;
+    padding: 10px;
+    border-radius: 5%;
+}
+
+/* header */
+.bg-dark.text-white.py-4.shadow{
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+/* bar nav */
+.navbar{
+    background-color: var(--bg-terciary) !important;
+    color: var(--text-primary) !important;
+}
+/* links on bar nav */
+.navbar .nav-link{
+    background-color: var(--bg-terciary);
+    max-width: 30%;
+    height: 100%;
+    display: flex;
+    transition:var(--transition-smooth);
+    border-radius: 5%;
+    padding: 2px;
+}
+.navbar .nav-link:hover{
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+
+
+
+
+
+
+/* fieldsets */
+.fieldset-config{
+    background-color: var(--bg-terciary);
+    color: var(--text-primary);
+    border-radius: 5%;
+    margin: 20px auto;
+    padding: 10px;
+}
+.fieldset-options{
+    background-color: var(--bg-terciary);
+    color: var(--text-primary);
+    border-radius: 5%;
+    margin: 20px auto;
+    padding: 10px;
+}
+.fieldset-options legend{
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+/* graph container */
+#graph-container{
+    background-color: var(--bg-terciary);
+    border-radius: 5%;
+    padding: 10px;
+    margin: 20px auto;
+}
+#graph-container img{
+    max-width: 100%;
+    height: auto;
+    border-radius: 5%;
+}
+
+
+/* toggle button */
+.toggle-options-btn{
+    background-color: var(--bg-terciary);
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+    border-radius: 25%;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border-radius: 5%;
+    float: right;
+    margin: 2px auto;
+}

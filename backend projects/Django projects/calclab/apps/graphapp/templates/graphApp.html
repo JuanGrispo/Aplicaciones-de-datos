@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+<!-- corregir que no aparece en el navegador -->
+{% block title %}Graph App{% endblock %}
+
+{% block header %}Welcome to the Graph App{% endblock %}
+
+{% block bar_nav %}
+<a class="nav-link" href="{% url 'index' %}">Return to Home</a>
+{% endblock %}
+
+
+
+{% block content %}
+
+<form method="post" action=".">
+    {% csrf_token %}
+    <fieldset class="fieldset-config">
+        <legend>Opciones de configuración</legend>
+        <div>
+            <div><p>Nombre: {{configForm.name}}</p></div>
+            <div><p>Descripción: {{configForm.description}}</p></div>
+        </div>
+    
+    <button type="submit" name="btn_config">Guardar</button>
+    <button type="submit" name="btn_load">Cargar</button>
+    
+    </fieldset>
+
+
+
+    <button type="button" class="toggle-options-btn">^</button>
+    <fieldset class="fieldset-options">
+        <legend>Definición de Función</legend>
+        <div>
+            {{ optionsForm.formula.label_tag }} {{ optionsForm.formula }}
+            <div>
+            <div><p>Rango X: {{ optionsForm.xinf }} a {{ optionsForm.xsup }}</p></div>
+            <div><p>Rango Y: {{ optionsForm.yinf }} a {{ optionsForm.ysup }}</p></div>
+            </div>
+        </div>
+    </fieldset>
+
+    <button type="button" class="toggle-options-btn">^</button>
+    <fieldset class="fieldset-options">
+        <legend>Análisis Funcional</legend>
+        <div>{{ optionsForm.calc_max_min }} {{ optionsForm.calc_max_min.label }}</div>
+        <div>{{ optionsForm.calc_roots }} {{ optionsForm.calc_roots.label }}</div>
+    </fieldset>
+    
+    <button type="button" class="toggle-options-btn">^</button>
+    <fieldset class="fieldset-options">
+        <legend>Límites y continuidad</legend>
+        <div>{{ optionsForm.xlim.label }}: {{ optionsForm.xlim }}</div>
+    </fieldset>
+
+    <button type="button" class="toggle-options-btn">^</button>
+    <fieldset class="fieldset-options">
+        <legend>Cálculo diferencial e integral</legend>
+        <div>{{ optionsForm.calc_diff }} {{ optionsForm.calc_diff.label }}</div>
+        <div>{{ optionsForm.calc_int }} {{ optionsForm.calc_int.label }}</div>
+    </fieldset>
+
+    <button type="button" class="toggle-options-btn">^</button>
+    <fieldset class="fieldset-options">
+        <legend>Métodos Numéricos</legend>
+        X para raíz numérica: {{ optionsForm.x_numeric_root }} <br>
+        Rango X para integración numérica: {{ optionsForm.xinf_integrate }} a {{ optionsForm.xsup_integrate }} <br>
+        <div>{{ optionsForm.calc_fft }} {{ optionsForm.calc_fft.label }}</div>
+        <div>{{ optionsForm.calc_interp }} {{ optionsForm.calc_interp.label }}</div>
+    </fieldset>
+
+    <button type="submit" name="btn_options">Apply</button>
+</form>
+
+<!-- graphs -->
+<div id="graph-container">
+    <h2>Graph</h2>
+    <div id="graph">
+        <img src="data:image/png;base64,{{ graph|safe }}">
+    </div>
+    <h3>Results:</h3>
+    <ul>
+        <li>Maximum at x = {{ results.max }}</li>
+        <li>Minimum at x = {{ results.min }}</li>
+        <li>Root at x = {{ results.roots }}</li>
+        <li>Limit at x = {{ results.xlim }}: {{ results.limit }}</li>
+
+    </ul>
+    <h2>Graph Auxiliary</h2>
+    <div id="graph_aux">
+        <img src="data:image/png;base64,{{ graph_aux|safe }}">
+    </div>
+    <h3>Numerical results:</h3>
+    <ul>
+        <li>{{ results.lagr_points }}</li>
+        <li>Numeric root at initial X:{{results.x_nroot}} : {{ results.nroot }}</li>
+        <li>Numerical integral from {{ results.x_nint_inf }} to {{ results.x_nint_sup }}: {{ results.nint }}</li>
+    </ul>
+</div>
+
+{% endblock %}
+
+{% block footer %}<p class="text-muted"> &copy; 2026 Calc Lab. All rights reserved. </p>{% endblock %}
